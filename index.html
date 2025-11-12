@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #141414, #000);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .update-box {
+    width: 320px;
+    background: linear-gradient(145deg, rgba(25,25,25,0.9), rgba(0,0,0,0.95));
+    border-radius: 25px;
+    box-shadow: 0 0 35px rgba(0,0,0,0.7);
+    padding: 35px 25px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+  }
+
+  .update-box h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+  }
+
+  .update-box p {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 35px;
+    line-height: 1.5;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  .btn-main {
+    background: #fff;
+    color: #000;
+  }
+
+  .btn-main:hover {
+    background: #f2f2f2;
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.12);
+  }
+
+  .footer {
+    font-size: 13px;
+    color: #aaa;
+    margin-top: 25px;
+  }
+
+  .footer span {
+    color: #ff4d94;
+    font-weight: 600;
+  }
+
+  .icons {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 15px;
+  }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    font-size: 20px;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="update-box fade-in">
+  <h1 id="title">Update Available!</h1>
+  <p id="desc">Join our Telegram group to access more modded apps and exclusive updates.</p>
+
+  <button class="btn btn-main" id="btn1">Download Now</button>
+  <button class="btn btn-secondary" id="btn2">Exit</button>
+
+  <div class="footer">New Version <span>Available</span></div>
+  <div class="icons">
+    <div class="icon">✈️</div>
+  </div>
+</div>
+
+<script>
+  // OPTIONAL: fetch dynamic data from Pastebin (if you want auto update)
+  const pastebinURL = ""; // e.g. "https://pastebin.com/raw/xxxxx"
+
+  if (pastebinURL) {
+    fetch(pastebinURL)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("title").innerText = data.title;
+        document.getElementById("desc").innerText = data.description;
+        document.getElementById("btn1").innerText = data.button1Text;
+        document.getElementById("btn2").innerText = data.button2Text;
+        document.getElementById("btn1").onclick = () => window.open(data.button1Link);
+        document.getElementById("btn2").onclick = () => exit(data.button2Link);
+        document.querySelector(".footer span").innerText = data.footerName;
+      });
+  } else {
+    // Manual buttons
+    document.getElementById("btn1").onclick = () => window.open("https://mod7.co");
+    document.getElementById("btn2").onclick = () => exit("");
+  }
+</script>
+
+</body>
+</html>
